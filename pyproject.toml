@@ -14,12 +14,12 @@ classifiers = [
 ]
 # Runtime dependencies are pinned exactly (DIMER NOTEBOOK_SPEC 1.1 ENV2/PAR2): the standalone
 # tutorial notebook carries these same pins inline, and the versions are the ones
-# requirements.lock.txt resolved. Upstream chronos-forecasting 2.3.1 was reviewed against the
-# Transformers 4 code path; the pin keeps that stack.
+# requirements.lock.txt resolved. chronos-forecasting 2.3.1 allows transformers<6; the fleet
+# moved this stack from transformers 4.57.6 to 5.20.2 (huggingface-hub 1.32.0) on 2026-12-08.
 dependencies = [
     "chronos-forecasting==2.3.1",
-    "transformers==4.57.6",
-    "huggingface-hub==0.36.2",
+    "transformers==5.20.2",
+    "huggingface-hub==1.32.0",
     "numpy==2.5.3",
     "pandas==3.0.5",
     "torch==2.14.0",
