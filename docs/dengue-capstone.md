@@ -50,8 +50,9 @@ Default selected fields have no missing values; this version rejects missing BYO
 than silently imputing them. All compared systems therefore share the same complete cohort.
 
 The capstone environment is isolated from the repository's runtime. Its fully hashed lock uses
-AutoGluon 1.5.0-compatible Torch 2.9.1, NumPy 2.3.5 and pandas 2.3.3. Snapshot manifests retain
-the existing immutable Chronos/Mitra revisions and independently verified file digests.
+AutoGluon 1.6.3 with Torch 2.10.0, transformers 5.20.2, huggingface-hub 1.32.0, NumPy 2.3.5 and
+pandas 2.3.3. Snapshot manifests retain the existing immutable Chronos/Mitra revisions and
+independently verified file digests.
 
 ## Verification boundary
 
