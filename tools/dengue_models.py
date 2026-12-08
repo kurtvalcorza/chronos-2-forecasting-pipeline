@@ -1,6 +1,6 @@
 """Pinned upstream inference adapters; no repository imports or learned-weight export.
 
-Mitra uses AutoGluon 1.5.0's Tab2D and inference preprocessor directly. Every
+Mitra uses AutoGluon 1.6.3's Tab2D and inference preprocessor directly. Every
 call builds a fresh preprocessor from support rows; the frozen network is shared.
 Persist raw support arrays to reconstruct this state, never pickle a trainer.
 """
@@ -149,7 +149,7 @@ def chronos_predict(model: Any, history: Any, horizon: int) -> np.ndarray:
 
 def load_mitra(cache: str | Path, manifest: dict) -> Any:
     """Load frozen Tab2D directly, avoiding upstream's mutable default HF revision."""
-    _require("autogluon.tabular", "1.5.0")
+    _require("autogluon.tabular", "1.6.3")
     _seed()
     import torch
     from autogluon.tabular.models.mitra._internal.models.tab2d import Tab2D

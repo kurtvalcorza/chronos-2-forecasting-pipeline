@@ -29,7 +29,7 @@ that changed notebook (blob `714070a3`, commit `6eb5062`) passed on 2026-10-12 w
 metric equal to the 2026-10-03 run. Hosted BYOD qualification and learner observation remain pending. The current blob `3c7ec320` (after the lock upgrades `d77c52d` and `c1f7363`) has no hosted run yet, so that gate is open; the `714070a3` run is history (REL14).
 
 Generate with `python tools/build_dengue_capstone.py`; verify with `--check`.
-It carries a separate hashed dependency lock compatible with Mitra 1.5.0, uses in-context
+It carries a separate hashed dependency lock compatible with Mitra 1.6.3, uses in-context
 adaptation without gradient training, and accepts optional aggregate BYOD with six complete
 source years. See [implementation and evidence notes](../docs/dengue-capstone.md).
 
