@@ -3,7 +3,7 @@
 Status: **Candidate**, revision `0.2.0-candidate` (see the review sections at the end). The
 default path has passed fresh Colab T4 runs (2026-09-28 browser run of blob `a8a4348b`;
 2026-10-03 Colab CLI run of blob `de007324`). The 2026-10-12 review fixes change the notebook and
-need a new hosted run; hosted BYOD and learner observation remain pending. (2026-11-07: that run was recorded on 2026-10-12 for blob `714070a3`, below; the current blob `3c7ec320`, after the lock upgrades `d77c52d` and `c1f7363`, has no hosted run yet, so that gate is open.) No GPU or pretrained
+need a new hosted run; hosted BYOD and learner observation remain pending. (2026-11-07: that run was recorded on 2026-10-12 for blob `714070a3`, below; 2026-12-08: the current blob `598fbe52` (branch `deps/transformers-5.20.2` at `49e8a1a`, PR #39; the transformers 5.20.2 / huggingface-hub 1.32.0 lock; autogluon 1.6.3, torch 2.10.0) passed its default path on a fresh Colab Tesla T4 on 2026-12-08 (Colab CLI `colab exec -f`, not a browser `Run all`): 9 code cells, 0 errors, 546.1 s, every stage `PASS`, the test MAEs and weather difference equal to the `714070a3` run, 73 other printed metric values differing by at most 1.17e-05; the `main` blob `3c7ec320` (after the lock upgrades `d77c52d` and `c1f7363`; no hosted run) and the `714070a3` run are history since the transformers 5.20.2 upgrade, REL14; see `release-verification.md`.) No GPU or pretrained
 weights were used locally for any build.
 
 ## Approved interpretation
@@ -50,8 +50,9 @@ Default selected fields have no missing values; this version rejects missing BYO
 than silently imputing them. All compared systems therefore share the same complete cohort.
 
 The capstone environment is isolated from the repository's runtime. Its fully hashed lock uses
-AutoGluon 1.5.0-compatible Torch 2.9.1, NumPy 2.3.5 and pandas 2.3.3. Snapshot manifests retain
-the existing immutable Chronos/Mitra revisions and independently verified file digests.
+AutoGluon 1.6.3 with Torch 2.10.0, transformers 5.20.2, huggingface-hub 1.32.0, NumPy 2.3.5 and
+pandas 2.3.3. Snapshot manifests retain the existing immutable Chronos/Mitra revisions and
+independently verified file digests.
 
 ## Verification boundary
 

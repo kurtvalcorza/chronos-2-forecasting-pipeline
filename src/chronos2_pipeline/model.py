@@ -146,6 +146,12 @@ _UNREACHABLE_EXC_NAMES = frozenset(
         "SSLError",
         "ChunkedEncodingError",
         "socket.timeout",
+        # huggingface_hub >= 1.0 uses httpx, whose transport errors are not OSError
+        # subclasses: NetworkError covers ConnectError/ReadError/WriteError/CloseError,
+        # TimeoutException every timeout, RemoteProtocolError a connection cut mid-reply.
+        "NetworkError",
+        "TimeoutException",
+        "RemoteProtocolError",
     }
 )
 
@@ -177,8 +183,8 @@ def _hub_unreachable_reason(exc: BaseException) -> str | None:
     names = {cls.__name__ for cls in type(exc).__mro__}
     if names & _UNREACHABLE_EXC_NAMES:
         return f"{type(exc).__name__}: {exc}"
-    # requests' transport errors all descend from OSError; anything left that is
-    # an OSError is a socket/filesystem failure, not a Hub answer.
+    # requests' transport errors (huggingface_hub < 1.0) all descend from OSError;
+    # anything left that is an OSError is a socket/filesystem failure, not a Hub answer.
     if isinstance(exc, OSError):
         return f"{type(exc).__name__}: {exc}"
     return None

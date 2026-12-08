@@ -121,3 +121,37 @@ def test_mitra_context_is_fresh_and_query_excluded(monkeypatch):
 def test_nonfinite_inputs_refused_before_model_import():
     with pytest.raises(ValueError, match="finite"):
         models.mitra_predict(None, [[1], [2]], [1, 2], [[np.nan]])
+
+
+def _locked_versions():
+    lock = Path(__file__).parents[1] / "tools" / "dengue-requirements.lock"
+    pins = {}
+    for line in lock.read_text(encoding="utf-8").splitlines():
+        if line[:1].isalnum() and "==" in line:
+            name, _, rest = line.partition("==")
+            pins[name.strip().lower()] = rest.split()[0]
+    return pins
+
+
+class _ReachedSeed(Exception):
+    pass
+
+
+def _raise_reached():
+    raise _ReachedSeed
+
+
+@pytest.mark.parametrize(
+    ("loader", "package", "lock_name"),
+    [
+        ("load_mitra", "autogluon.tabular", "autogluon-tabular"),
+        ("load_chronos", "chronos-forecasting", "chronos-forecasting"),
+    ],
+)
+def test_adapter_version_guard_accepts_the_dengue_lock(monkeypatch, loader, package, lock_name):
+    """The adapters' exact-version guards must admit the versions the capstone lock installs."""
+    locked = _locked_versions()[lock_name]
+    monkeypatch.setattr(models, "version", lambda name: locked if name == package else "0")
+    monkeypatch.setattr(models, "_seed", _raise_reached)
+    with pytest.raises(_ReachedSeed):
+        getattr(models, loader)("unused-cache", {})
