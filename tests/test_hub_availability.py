@@ -152,6 +152,20 @@ def test_only_transport_failures_and_serving_failures_count_as_unreachable():
     assert reason(ValueError("malformed reply")) is None
 
 
+def test_httpx_transport_failures_count_as_unreachable():
+    # huggingface_hub >= 1.0 talks to the Hub through httpx, whose transport errors
+    # are not OSError subclasses and carry httpx's own names.
+    httpx = pytest.importorskip("httpx")
+    reason = model_mod._hub_unreachable_reason
+    request = httpx.Request("GET", "https://huggingface.co/api/models/amazon/chronos-2")
+    assert reason(httpx.ConnectError("getaddrinfo failed", request=request)) is not None
+    assert reason(httpx.ConnectTimeout("timed out", request=request)) is not None
+    assert reason(httpx.ReadTimeout("timed out", request=request)) is not None
+    assert reason(httpx.ReadError("connection reset", request=request)) is not None
+    assert reason(httpx.ProxyError("proxy refused", request=request)) is not None
+    assert reason(httpx.RemoteProtocolError("peer closed", request=request)) is not None
+
+
 def test_a_hub_that_answers_404_is_a_hard_failure_not_an_outage(monkeypatch, tmp_path):
     def not_found(self, **kwargs):
         raise _HubHTTPError("404 Client Error: revision not found", 404)
